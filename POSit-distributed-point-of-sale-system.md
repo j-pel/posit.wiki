@@ -12,17 +12,20 @@ Clone this repository. Then go to posit main directory and run:
     mix deps.compile
     mix test 
 
-Usually, those small computers have single core ARM processors, so a default Erlang BEAM machine will complain with: "Non-SMP VMAborted". To overcome this, use the following command switch:
+Those small computers have single core ARM processors, so a default Erlang BEAM machine will complain with: "Non-SMP VMAborted". To overcome this, use the following command switch:
 
     ELIXIR_ERL_OPTIONS="-smp enable" mix test
 
 All tests must succeed. After this step, your CHIP is ready to run POSit. Connect it to a receipt printer and a cash drawer and there you have a single wireless till for your shop.
-Elixir is expecting utf8, so a tweak may be needed:
+
+To run POSit with an interactive Elixir shell, do the following:
+
+    MIX_ENV=prod iex --erl "-smp enable" -S mix
+
+If Elixir complains because it is expecting utf8, a tweak may be needed:
 
     sudo apt-get install locales
     sudo dpkg-reconfigure locales
 
 Select the desired utf8 variant from the locales list and then logout and login again.
-
-    MIX_ENV=prod iex --erl "-smp enable" -S mix
 
