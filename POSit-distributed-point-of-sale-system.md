@@ -1,5 +1,6 @@
-One of the pillars of POSit is the ability to use small computers such as Raspberry pi or the US$9 CHIP to form a distributed and decentralized network of cheap machines around one or multiple shops. Those machines will be responsible of keeping data and to retrieve data from fixed or mobile devices.
+One of the pillars of POSit is the ability to use small computers such as Raspberry pi or the US$9 CHIP to form a distributed and decentralized network of cheap machines around one or multiple shops. Those machines will be responsible of keeping data and to retrieve data from fixed or mobile devices acting as tills or inventory machines.
 
+CHIPs are a better fit because of size, price and out-of-box wifi ability. Raspberry pi configuration is similar to the one described in here.
 In order to prepare a CHIP to run POSit, flash a Debian release on the CHIP and then install Elixir following the default instructions.
 Install the following:
 
@@ -11,6 +12,11 @@ Clone this repository. Then go to posit main directory and run:
     mix deps.compile
     mix test 
 
+Usually, those small computers have single core ARM processors, so a default Erlang BEAM machine will complain with: "Non-SMP VMAborted". To overcome this, use the following command switch:
+
+    ELIXIR_ERL_OPTIONS="-smp enable" mix test
+
+All tests must succeed. After this step, your CHIP is ready to run POSit. Connect it to a receipt printer and a cash drawer and there you have a single wireless till for your shop.
 Elixir is expecting utf8, so a tweak may be needed:
 
     sudo apt-get install locales
@@ -18,11 +24,5 @@ Elixir is expecting utf8, so a tweak may be needed:
 
 Select the desired utf8 variant from the locales list and then logout and login again.
 
-Usually, those small computers have single core ARM processors, so a default Erlang BEAM machine will complain with: "Non-SMP VMAborted". To overcome this, use the following command switch:
-
     MIX_ENV=prod iex --erl "-smp enable" -S mix
 
-Or for launching the test suite:
-    ELIXIR_ERL_OPTIONS="-smp enable" mix test
-
-    sudo apt-get install 
